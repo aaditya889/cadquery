@@ -9,7 +9,7 @@ A modular, scalable, and crash-proof CAD library built with **CadQuery 2.0 Sketc
 ```text
 sketch_scripts/
 │
-├── core/                        # Engine & fundamental primitives
+├── component_framework/                        # Engine & fundamental primitives
 │   ├── base.py                  # Component ABC: cached local build, local ports, one `location`, world(), export
 │   ├── ports.py                 # Port (immutable frame stored as cq.Location), attach() / mating
 │   ├── booleans.py              # to_shape(), fuse_all(), place_on(), find_junction_edges(), duplicate()
@@ -28,17 +28,17 @@ sketch_scripts/
 │   └── plates.py                # MountingPlate
 │
 ├── operations/slots.py          # create_rectangular_slot(): cuts slots, returns their planes (register them as ports)
-├── cadMath/                     # transform_vector() (Euler rotation helper)
-├── utils/debug_print.py         # d_print() keyed debug output
+├── cad_mathematics/                     # transform_vector() (Euler rotation helper)
+├── debug_printing/debug_print.py         # d_print() keyed debug output
 │
 ├── projects/                    # Full assemblies & product designs
 │   ├── drone_gimbal.py          # Parametric drone gimbal test stand
 │   ├── gimbal_parts.py          # Gimbal / tether parts and exports
-│   └── prop_dyno.py             # Propeller dynamometer (frame, boom, flexure head, guard)
+│   └── propeller_dynamometer.py             # Propeller dynamometer (frame, boom, flexure head, guard)
 │
 ├── tests/test_core.py           # Port / mate / rebuild / feature checks: python3 tests/test_core.py
 │
-└── docs/core-bugs-and-fixes.md  # Review of the port engine and the fixes applied
+└── component_framework_bugs_and_fixes.md  # Review of the port engine and the fixes applied
 ```
 
 ---
@@ -47,7 +47,7 @@ sketch_scripts/
 
 ```python
 import cadquery as cq
-from core import show, fuse_all, find_junction_edges
+from component_framework import show, fuse_all, find_junction_edges
 from sketches import rounded_rect, bolt_circle_pattern
 from features import BearingHousing
 
@@ -88,7 +88,7 @@ show(final_part)
    `self.local_port(...)`. `invert=True` mates face to face (normals opposed, in-plane x direction kept).
 7. **Call `self.build()`, never `self._build()`**, from `__init__`.
 
-Run the checks after touching `core/`: `python3 tests/test_core.py` (from `sketch_scripts/`).
+Run the checks after touching `component_framework/`: `python3 tests/test_core.py` (from `sketch_scripts/`).
 
 ---
 

@@ -49,5 +49,5 @@ assembled.add(full_stand_base, name="stand_base", color=cq.Color(0.6, 0.6, 0.6))
 # with each part's own color — works around cq-server's Assembly tessellation bug.
 show_assembly(assembled)
 
-# assembled.export("export/drone_stand.stl")
-# cq.exporters.export(full_stand_base, "export/full_stand_base.stl")
+# assembled.export("printable_stl_files/drone_stand.stl")
+# cq.exporters.export(full_stand_base, "printable_stl_files/full_stand_base.stl")

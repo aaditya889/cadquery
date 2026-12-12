@@ -1,5 +1,5 @@
 """
-projects/prop_dyno.py — In-house propeller dynamometer, detailed for manufacture.
+projects/propeller_dynamometer.py — In-house propeller dynamometer, detailed for manufacture.
 
 Every part has its real joints: welded frame members, bolted clamps with their holes and threads, flexure blades in
 clamp bars, load cells on threaded studs, levelling feet. Bought parts (load cells, feet, fasteners) are modelled to
@@ -12,12 +12,12 @@ cadquery/propeller_dynamometer/propeller_dynamometer_manufacturing_package.md. C
 World axes: +x along the thrust axis toward the prop (the wake blows +x), +z up, y left; origin on the floor midway
 between the twin posts. Units: mm.
 
-Run:  python3 projects/prop_dyno.py          (export/prop_dyno_<HEAD>.stl: the whole stand in one file;
-                                             export/prop_dyno/<HEAD>/: one STEP per part, the assembly STEP,
+Run:  python3 projects/propeller_dynamometer.py          (exported_parts_and_drawings/propeller_dynamometer_<large|small>_head.stl: the whole stand in one file;
+                                             exported_parts_and_drawings/propeller_dynamometer/<large|small>_head_configuration/: one STEP per part, the assembly STEP,
                                              parts.csv, fasteners.csv, holes.csv)
-      cq-server run projects/prop_dyno.py    (browser preview)
-      DYNO_HEAD=S DYNO_H_AXIS=900 DYNO_PROP_D=381 python3 projects/prop_dyno.py   (small head)
-      python3 projects/prop_dyno_drawings.py (one drawing sheet per manufactured part, PDF)
+      cq-server run projects/propeller_dynamometer.py    (browser preview)
+      DYNO_HEAD=S DYNO_H_AXIS=900 DYNO_PROP_D=381 python3 projects/propeller_dynamometer.py   (small head)
+      python3 projects/propeller_dynamometer_drawings.py (one drawing sheet per manufactured part, PDF)
 """
 
 from cq_server.ui import ui, show_object
@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import cadquery as cq
-from core import show
+from component_framework import show
 from hardware.standards import MACHINED
 
 # ════════════════════════════════════════════════════════════════════
@@ -767,11 +767,12 @@ colors.append(BOLT_C)
 show(*display, names=names, colors=colors)
 
 if __name__ == "__main__" or os.environ.get("PROP_DYNO_EXPORT"):
-    out = os.path.join("export", "prop_dyno", HEAD)
+    head = {"L": "large_head", "S": "small_head"}[HEAD]
+    out = os.path.join("exported_parts_and_drawings", "propeller_dynamometer", f"{head}_configuration")
     import shutil
     shutil.rmtree(out, ignore_errors=True)                # generated files only: no stale part numbers survive
     os.makedirs(out, exist_ok=True)
-    assembly = cq.Assembly(name=f"prop_dyno_{HEAD}")
+    assembly = cq.Assembly(name=f"propeller_dynamometer_{head}")
     for pid, p in PARTS.items():
         s0 = p.solids[0]
         bb = s0.BoundingBox()
@@ -781,8 +782,8 @@ if __name__ == "__main__" or os.environ.get("PROP_DYNO_EXPORT"):
             for i, s in enumerate(p.solids):
                 assembly.add(s, name=f"{pid}_{i}", color=cq.Color(*p.color))
     assembly.add(cq.Compound.makeCompound(HW_SOLIDS), name="fasteners", color=cq.Color(*BOLT_C))
-    assembly.save(os.path.join(out, f"prop_dyno_{HEAD}_assembly.step"))
-    stl = os.path.join("export", f"prop_dyno_{HEAD}.stl")
+    assembly.save(os.path.join(out, f"propeller_dynamometer_{head}_assembly.step"))
+    stl = os.path.join("exported_parts_and_drawings", f"propeller_dynamometer_{head}.stl")
     cq.exporters.export(cq.Workplane(obj=assembly.toCompound()), stl, tolerance=0.2, angularTolerance=0.2)
     with open(os.path.join(out, "parts.csv"), "w", newline="") as f:
         wr = csv.writer(f)

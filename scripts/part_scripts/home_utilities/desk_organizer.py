@@ -4,7 +4,7 @@ import os
 from cq_server.ui import ui, show_object
 
 # Create export directory
-os.makedirs("export/desk_organizer", exist_ok=True)
+os.makedirs("printable_stl_files/desk_organizer", exist_ok=True)
 
 # --- Basket Dimensions ---
 basket_length = 250.0         # mm — inner length (X)
@@ -351,8 +351,8 @@ show_object(wedge_thin.translate((0,  outer_w / 2 + 40, 0)), options={"color": (
 show_object(wedge_thick.translate((0, outer_w / 2 + 70, 0)), options={"color": (0.2, 0.6, 0.2)})
 
 # Export STL files
-exporters.export(basket, "export/desk_organizer/mesh_basket.stl")
+exporters.export(basket, "printable_stl_files/desk_organizer/mesh_basket.stl")
 bracket_flat = bracket.rotate((0, 0, 0), (1, 0, 0), 90).translate((0, 0, 0))
-exporters.export(bracket_flat, "export/desk_organizer/bracket.stl")
-exporters.export(wedge_thin, "export/desk_organizer/wedge_thin.stl")
-exporters.export(wedge_thick, "export/desk_organizer/wedge_thick.stl")
+exporters.export(bracket_flat, "printable_stl_files/desk_organizer/bracket.stl")
+exporters.export(wedge_thin, "printable_stl_files/desk_organizer/wedge_thin.stl")
+exporters.export(wedge_thick, "printable_stl_files/desk_organizer/wedge_thick.stl")

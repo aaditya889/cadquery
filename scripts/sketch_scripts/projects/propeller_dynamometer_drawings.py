@@ -1,12 +1,12 @@
 """
-projects/prop_dyno_drawings.py — Drawing set for every made or outsourced dyno part, both head configurations.
+projects/propeller_dynamometer_drawings.py — Drawing set for every made or outsourced dyno part, both head configurations.
 
 One A3 sheet per part: front, top and side projections plus an isometric (hidden lines dashed), the title block
 (material, process, stock, mass, quantity per configuration, general tolerance) and the hole table (every hole and
 thread, its position from the part's bounding-box corner, and its direction). Views are not to scale: the STEP file
-of the part (export/prop_dyno/<HEAD>/<part>.step) is the master geometry; this sheet states what the STEP cannot.
+of the part (exported_parts_and_drawings/propeller_dynamometer/<large|small>_head_configuration/<part>.step) is the master geometry; this sheet states what the STEP cannot.
 
-Run:  python3 projects/prop_dyno_drawings.py   ->  export/prop_dyno/prop_dyno_drawings.pdf
+Run:  python3 projects/propeller_dynamometer_drawings.py   ->  exported_parts_and_drawings/propeller_dynamometer/propeller_dynamometer_part_drawings.pdf
 """
 
 import io
@@ -37,7 +37,7 @@ def load(head, h_axis, prop_d):
     from cq_server.ui import ui
     ui.get_assembly()                          # clear the viewer's assembly between configurations
     with contextlib.redirect_stdout(io.StringIO()):
-        return runpy.run_path(os.path.join(HERE, "prop_dyno.py"), run_name="drawings")
+        return runpy.run_path(os.path.join(HERE, "propeller_dynamometer.py"), run_name="drawings")
 
 
 def view_png(shape, rotations, size=900):
@@ -109,7 +109,7 @@ def main():
                 continue
             parts.setdefault(pid, p)
             qty.setdefault(pid, []).append(f"{len(p.solids)} ({head} head)")
-    out = os.path.join("export", "prop_dyno", "prop_dyno_drawings.pdf")
+    out = os.path.join("exported_parts_and_drawings", "propeller_dynamometer", "propeller_dynamometer_part_drawings.pdf")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with PdfPages(out) as pdf:
         for pid in sorted(parts):

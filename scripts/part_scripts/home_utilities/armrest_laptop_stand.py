@@ -273,7 +273,7 @@ assembly.add(
 # EXPORTS AND RENDERING
 # ==============================================================================
 # Ensure export directory exists
-export_dir = os.path.join(parent_dir, "export", "armrest_stand")
+export_dir = os.path.join(parent_dir, "printable_stl_files", "armrest_stand")
 os.makedirs(export_dir, exist_ok=True)
 
 print(f"Exporting individual printable parts (STLs and STEPs) to {export_dir}...")

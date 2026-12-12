@@ -102,10 +102,10 @@ def get_pcb_and_battery_holders():
   return drone
 
 arm = get_pcb_arms()
-# arm.export("export/new_support_arm.stl", "STL")
+# arm.export("printable_stl_files/new_support_arm.stl", "STL")
 # body = get_pcb_and_battery_holders()
-exporters.export(arm, "export/new_support_arm.stl")
-# body.export("export/new_body.stl", "STL")
+exporters.export(arm, "printable_stl_files/new_support_arm.stl")
+# body.export("printable_stl_files/new_body.stl", "STL")
 # show_object([arm])
 show_object([
     # body, 

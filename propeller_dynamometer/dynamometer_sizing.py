@@ -22,7 +22,7 @@ FS_ADC_TARGET = 2000               # Hz, sample rate of the acquisition board
 
 classes = [
     # name, D m, blades, C_T, hover thrust N, max thrust N, bus V, thrust-axis moving mass kg, prop mass kg.
-    # Moving mass = thrust stage from the CAD (S 0.240 kg, L 1.290 kg; prop_dyno.py, 4 Nov 2026) + motor + prop (ASSUMED).
+    # Moving mass = thrust stage from the CAD (S 0.240 kg, L 1.290 kg; propeller_dynamometer.py, 4 Nov 2026) + motor + prop (ASSUMED).
     # Delivery prototype: hover 6.9 N per motor (700 g, MN4006 + 15x5 table); max 22 N ASSUMED (about 2.2 kg at 100 %).
     dict(name="15\" delivery prototype (MN4006, 6S)", D=0.381, Nb=2, CT=0.10, Th=6.9, Tmax=22.0, V=22.2,
          m=0.240 + 0.12 + 0.02, mp=0.02),

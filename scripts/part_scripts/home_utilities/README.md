@@ -67,7 +67,7 @@ Comment out or delete the `station.add(...)` call for that component. You can al
 
 ### Export
 
-The script exports to `export/soldering_station.stl` and also calls `show_object(station)` for the OCP VSCode viewer.
+The script exports to `printable_stl_files/soldering_station.stl` and also calls `show_object(station)` for the OCP VSCode viewer.
 
 ---
 

@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import cadquery as cq
-from core import Component, Port, fuse_all
+from component_framework import Component, Port, fuse_all
 from features import BearingHousing, ScrewBoss, MountingPlate
 from operations.slots import create_rectangular_slot
 

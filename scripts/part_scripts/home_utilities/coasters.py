@@ -128,5 +128,5 @@ assembly.add(bowl_coaster,
 
 show_object(assembly)
 
-exporters.export(bottle_coaster, "export/bottle_coaster.stl")
-exporters.export(bowl_coaster, "export/bowl_coaster.stl")
+exporters.export(bottle_coaster, "printable_stl_files/bottle_coaster.stl")
+exporters.export(bowl_coaster, "printable_stl_files/bowl_coaster.stl")

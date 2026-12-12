@@ -6,7 +6,7 @@ budget, derived performance quantities, thrust-lag measurement, the electronics 
 rotor-burst energy.
 
 Theory only. Our dyno design with numbers: [the design document](propeller_dynamometer_design.md); numbers from
-[`dynamometer_sizing.py`](dynamometer_sizing.py). Rotor aerodynamics: [multirotor dynamics §2 (drone documents)](../../nodemcu/projects/drone_esp32/docs/theory/multirotor_dynamics.md#2-rotor-aerodynamics).
+[`dynamometer_sizing.py`](dynamometer_sizing.py). Rotor aerodynamics: [multirotor dynamics §2 (drone documents)](../../nodemcu/projects/drone_esp32/documentation/theory/multirotor_dynamics.md#2-rotor-aerodynamics).
 Every section lists its symbols; torque is $M$ (on the stand) or $Q$ (rotor drag torque), $\tau$ is a time constant.
 
 ---
@@ -38,7 +38,7 @@ $$
 
 - $\eta_\text{drive}$ separates motor and ESC losses from the prop's; specific thrust $T/P_\text{el}$ is what sets endurance.
 - **Motor constants:** with the prop off, $K_e \approx V_e/\Omega$ from the back-EMF (or the no-load speed), the phase resistance
-  from a DC measurement, and the no-load current $I_0$ ([multirotor dynamics §6.1 (drone documents)](../../nodemcu/projects/drone_esp32/docs/theory/multirotor_dynamics.md#61-electrical-and-mechanical-model)).
+  from a DC measurement, and the no-load current $I_0$ ([multirotor dynamics §6.1 (drone documents)](../../nodemcu/projects/drone_esp32/documentation/theory/multirotor_dynamics.md#61-electrical-and-mechanical-model)).
 
 ---
 
@@ -233,7 +233,7 @@ $$
 $$
 
 with $H(s)$ fixed from the tap test, by the same separable least squares as the audio method
-([motor identification from audio §7 (drone documents)](../../nodemcu/projects/drone_esp32/docs/theory/motor_id_from_audio.md#7-the-model-fitted-to-each-step)). Because the stand knows when it sent the
+([motor identification from audio §7 (drone documents)](../../nodemcu/projects/drone_esp32/documentation/theory/motor_identification_from_audio.md#7-the-model-fitted-to-each-step)). Because the stand knows when it sent the
 command, the delay $T_\text{dly}$ **is** measured here, unlike in audio. To resolve $\tau_T$ well the sensor must be flat to roughly
 10× $f_c$ (30 Hz for a 50 ms lag), hence the $f_n$ target of §3.
 
@@ -268,7 +268,7 @@ command, the delay $T_\text{dly}$ **is** measured here, unlike in audio. To reso
 - **Grounding and isolation:** hundreds of amps of switching current share the power ground; isolate the data link to the
   PC and keep sensor grounds separate from power returns, or ground loops add noise in the microvolt range that matters.
 - **Anti-aliasing:** filter every channel below $f_s/2$ before (or inside, for delta-sigma) the ADC
-  ([control theory §9 (drone documents)](../../nodemcu/projects/drone_esp32/docs/theory/control_theory.md#9-sampling-and-aliasing)).
+  ([control theory §9 (drone documents)](../../nodemcu/projects/drone_esp32/documentation/theory/control_theory.md#9-sampling-and-aliasing)).
 
 ---
 

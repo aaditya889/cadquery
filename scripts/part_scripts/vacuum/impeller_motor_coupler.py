@@ -29,6 +29,6 @@ assembled_coupler.add(motor_shaft, loc=cq.Location(0, 0, overall_thickness_mm), 
 # assembled_casing.add(sucker_tube, color=cq.Color(0, 0, 1), name="sucker_tube")
 # assembled_casing.add(outhole_tube, color=cq.Color(0, 1, 1), name="outhole_tube")
 
-assembled_coupler.export('./export/impeller_motor_coupler.stl')
+assembled_coupler.export('./printable_stl_files/impeller_motor_coupler.stl')
 # main_casing = main_casing.add(sucker)
 show_object(assembled_coupler)

@@ -35,5 +35,5 @@ assembled.add(rod4, color="blue", name="rod4")
 # y_assembled.add(y_ball_bearing_cylinder, color="blue", name="ball")
 
 show_object(assembled)
-assembled.export("export/extra_parts.stl", "STL")
-# exporters.export(assembled, "export/extra_parts.stl")
+assembled.export("printable_stl_files/extra_parts.stl", "STL")
+# exporters.export(assembled, "printable_stl_files/extra_parts.stl")

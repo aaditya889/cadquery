@@ -9,7 +9,7 @@ batteries we buy and the packs we build.
 
 Theory behind every rule here: [the theory document](propeller_dynamometer_theory.md). Every number comes from
 [`dynamometer_sizing.py`](dynamometer_sizing.py) (`python3 dynamometer_sizing.py`), whose inputs marked ASSUMED are
-representative values to replace with chosen parts' datasheets. CAD: `cadquery/scripts/sketch_scripts/projects/prop_dyno.py`
+representative values to replace with chosen parts' datasheets. CAD: `cadquery/scripts/sketch_scripts/projects/propeller_dynamometer.py`
 (§11). Every section lists its symbols; torque is $M$ or $Q$, $\tau$ is a time constant.
 
 ---
@@ -200,7 +200,7 @@ checked on the built structure with a tap test (and in FEA from the CAD).
 
 | Block | Choice | Why |
 |---|---|---|
-| MCU | ESP32-S3 | same toolchain and data-ready-locked loop as the flight firmware ([firmware architecture (drone documents)](../../nodemcu/projects/drone_esp32/docs/firmware/architecture.md)) |
+| MCU | ESP32-S3 | same toolchain and data-ready-locked loop as the flight firmware ([firmware architecture (drone documents)](../../nodemcu/projects/drone_esp32/documentation/firmware/architecture.md)) |
 | ADC | 2 × TI ADS131M04 (4 simultaneous 24-bit delta-sigma channels each), one shared clock, synchronised | simultaneous sampling of every analog channel at 2 kHz |
 | Bridge front end | low-noise instrumentation amplifier (INA828 class), gain ≈ 100, per bridge | 2 mV/V × 5 V = 10 mV full scale must resolve ≈ 10⁻⁵ (theory §7) |
 | Excitation | 5 V low-noise reference/LDO, **measured on its own ADC channel** | ratiometric correction in software |
@@ -293,7 +293,7 @@ The large classes reach pistol-round energies (theory §9). Therefore:
 2. **Step response.** ±5 % steps around hover and other operating points, 8 repeats each; fit $\tau_T$ and $T_\text{dly}$ with the
    identified $H(s)$ (theory §6): the actuator lag the flight controller's gains are designed around.
 3. **Frequency response.** A throttle chirp, 0.5–20 Hz, small amplitude around hover: the actuator's Bode plot, used directly in
-   the gain design ([control theory §12 (drone documents)](../../nodemcu/projects/drone_esp32/docs/theory/control_theory.md#12-designing-the-rate-controller-of-an-integrator-plus-lag-plant)).
+   the gain design ([control theory §12 (drone documents)](../../nodemcu/projects/drone_esp32/documentation/theory/control_theory.md#12-designing-the-rate-controller-of-an-integrator-plus-lag-plant)).
 4. **Thermal endurance.** Hold hover, and separately the motor-out thrust (≈ 1.5–2× hover for a hexacopter), until the
    temperatures settle.
 5. **Motor end-of-line test** (props off, no load cells needed): phase resistance (DC), no-load speed and current against
@@ -324,14 +324,14 @@ parasitic-hysteresis term is an assumption: measure it at the first calibration,
 
 ## 11. CAD model
 
-The CadQuery model `/home/aaditya/atelier/synchronous/aaditya/cadquery/scripts/sketch_scripts/projects/prop_dyno.py` is
+The CadQuery model `/home/aaditya/atelier/synchronous/aaditya/cadquery/scripts/sketch_scripts/projects/propeller_dynamometer.py` is
 detailed for manufacture: every joint is modelled (welded members with their end cuts, bolted clamps with their holes and
 threads, blades in clamp bars, load cells on threaded studs, levelling feet) and every fastener is counted. It checks
 itself on every run (no two parts overlap; no part is unattached) and prints the thrust-axis moving mass and natural
 frequency. Configurations: `DYNO_HEAD` (S or L), `DYNO_H_AXIS` (800–1600 in 50 mm steps), `DYNO_PROP_D`. Outputs:
-`export/prop_dyno_<HEAD>.stl` (the whole stand, one file), and in `export/prop_dyno/<HEAD>/` one STEP per part, the
-assembly STEP, `parts.csv`, `fasteners.csv` and `holes.csv`. `projects/prop_dyno_drawings.py` writes one drawing sheet
-per made or outsourced part (`export/prop_dyno/prop_dyno_drawings.pdf`). All load cells are one family (micro S-type,
+`exported_parts_and_drawings/propeller_dynamometer_<large|small>_head.stl` (the whole stand, one file), and in `exported_parts_and_drawings/propeller_dynamometer/<large|small>_head_configuration/` one STEP per part, the
+assembly STEP, `parts.csv`, `fasteners.csv` and `holes.csv`. `projects/propeller_dynamometer_drawings.py` writes one drawing sheet
+per made or outsourced part (`exported_parts_and_drawings/propeller_dynamometer/propeller_dynamometer_part_drawings.pdf`). All load cells are one family (micro S-type,
 1–50 kg, 25 × 30 × 12 mm, M6 × 1 both ends), so one adapter design fits every capacity. The motor and prop are
 placeholders.
 

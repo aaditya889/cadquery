@@ -194,5 +194,5 @@ assembly.add(rack,
 
 show_object(assembly)
 
-exporters.export(clip, "export/bag_clip.stl")
-exporters.export(rack, "export/clip_rack.stl")
+exporters.export(clip, "printable_stl_files/bag_clip.stl")
+exporters.export(rack, "printable_stl_files/clip_rack.stl")

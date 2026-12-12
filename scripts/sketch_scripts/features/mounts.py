@@ -4,7 +4,7 @@ features/mounts.py — Parametric bearing housings, screw bosses, and standoffs.
 
 from __future__ import annotations
 import cadquery as cq
-from core.base import Component
+from component_framework.base import Component
 from hardware.standards import get_bearing, get_fastener
 
 

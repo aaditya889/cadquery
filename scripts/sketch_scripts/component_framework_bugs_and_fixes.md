@@ -4,7 +4,7 @@ _Reviewed 2026-10-10_
 
 ## Overview
 
-The overall direction is good. The main risk is mutable state in `core/ports.py` and `core/base.py`, not the parts themselves.
+The overall direction is good. The main risk is mutable state in `component_framework/ports.py` and `component_framework/base.py`, not the parts themselves.
 
 Parametric `Component` classes, named ports, and operations that return both geometry and the frames they create match how mature code-CAD tools work (build123d joints, CadQuery's `cq.Assembly`). The plane-returning `create_rectangular_slot` in `operations/slots.py` is the right pattern.
 
@@ -13,7 +13,7 @@ The problem: geometry, ports and workplanes are changed in place. That is fine f
 ## Status (30 Oct 2026)
 
 All five bugs and the smaller items below are fixed except the `@dataclass` parameter refactor of the existing parts
-(new code such as `projects/prop_dyno.py` uses dataclasses) and the assembly-output layer.
+(new code such as `projects/propeller_dynamometer.py` uses dataclasses) and the assembly-output layer.
 
 | Item | Fix applied | Verified by |
 |---|---|---|
@@ -24,7 +24,7 @@ All five bugs and the smaller items below are fixed except the `@dataclass` para
 | Bug 5 | `build()` clears and re-registers ports on every (re)build; parts call `self.build()` in `__init__` | tests: rebuild keeps solid and ports together |
 | `MountingPlate` | called a non-existent `register_port`; now `add_port` | tests: plate builds, ports present |
 | `ports.py` | imported `Component` from `core` (circular); removed, with the debug prints | — |
-| `cadMath.get_new_workplane` | dead after the fix and flipped normals; removed | — |
+| `cad_mathematics.get_new_workplane` | dead after the fix and flipped normals; removed | — |
 | `__pycache__` | untracked from git (`*.pyc` already ignored) | `git ls-files` |
 | `projects/drone_gimbal.py` | failed on the old core (`KeyError: Port 'bottom_mount'`: ports read before the part was built); now runs, and the pillar `x_dir` is honoured so both bearing cups sit symmetrically | run |
 
@@ -32,7 +32,7 @@ Existing parts in `hardware/parts.py` build to identical volumes and bounding bo
 
 ## Bug 1: Mating changes state in place, so results depend on call order
 
-**Where:** `attach()` in `core/ports.py`, `Port.invert_normal`
+**Where:** `attach()` in `component_framework/ports.py`, `Port.invert_normal`
 
 **Problems**
 
@@ -60,11 +60,11 @@ Result: mates no longer depend on order, can be repeated safely, and a rebuild c
 
 ## Bug 2: Port loses its in-plane direction (xDir)
 
-**Where:** `Port.__init__` (Location branch) and `Port.transform` in `core/ports.py`
+**Where:** `Port.__init__` (Location branch) and `Port.transform` in `component_framework/ports.py`
 
 **Problem**
 
-Both paths convert the location to Euler angles, recompute a normal with `cadMath.transform_vector`, then build `cq.Plane(origin, normal)`. That discards `xDir`, so CadQuery picks one arbitrarily. Rectangular slots and connectors can come out rotated 90° around the normal, and the Euler round-trip is a second source of error.
+Both paths convert the location to Euler angles, recompute a normal with `cad_mathematics.transform_vector`, then build `cq.Plane(origin, normal)`. That discards `xDir`, so CadQuery picks one arbitrarily. Rectangular slots and connectors can come out rotated 90° around the normal, and the Euler round-trip is a second source of error.
 
 **Fix**
 
@@ -75,7 +75,7 @@ Both paths convert the location to Euler angles, recompute a normal with `cadMat
 
 ## Bug 3: Ports and workplanes are two sources of truth
 
-**Where:** `Component.add_port` in `core/base.py`, the workplane loop in `attach()`
+**Where:** `Component.add_port` in `component_framework/base.py`, the workplane loop in `attach()`
 
 **Problem:** `add_port` stores both a `Port` and a `Workplane`. The workplane loop in `attach()` is just `pass`, so `self.workplanes` goes stale after any mate.
 
@@ -83,7 +83,7 @@ Both paths convert the location to Euler angles, recompute a normal with `cadMat
 
 ## Bug 4: Slot planes aren't ports
 
-**Where:** `DroneStand._build` in `hardware/parts.py`, `Component` in `core/base.py`
+**Where:** `DroneStand._build` in `hardware/parts.py`, `Component` in `component_framework/base.py`
 
 **Problems**
 

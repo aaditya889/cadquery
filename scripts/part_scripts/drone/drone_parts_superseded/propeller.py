@@ -45,5 +45,5 @@ finalPropeller.add(propeller_model)
 # finalPropeller.add(rotor_hole)
 
 show_object(finalPropeller)
-exporters.export(propeller_model, "export/propeller_model.stl")
+exporters.export(propeller_model, "printable_stl_files/propeller_model.stl")
 

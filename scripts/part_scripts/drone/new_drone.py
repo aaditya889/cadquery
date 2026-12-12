@@ -148,5 +148,5 @@ _cq_server_show_object(assembled_drone)
 
 # show_object(switch_holder)
 
-# exporters.export(motor_holder, "export/new_drone.stl")
-assembled_drone.export("export/new_drone.stl", "STL")
+# exporters.export(motor_holder, "printable_stl_files/new_drone.stl")
+assembled_drone.export("printable_stl_files/new_drone.stl", "STL")

@@ -1,6 +1,6 @@
 
 import cadquery as cq
-from core import Component, fuse_all, show, place_on
+from component_framework import Component, fuse_all, show, place_on
 from sketches import *
 from features import BearingHousing
 from hardware.standards import BEARINGS

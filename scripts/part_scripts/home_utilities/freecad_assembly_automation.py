@@ -22,7 +22,7 @@ except ImportError:
 # ==============================================================================
 
 # Path to exported STEP files
-EXPORT_DIR = "/home/aaditya/atelier/synchronous/aaditya/cadquery/scripts/export/armrest_stand"
+EXPORT_DIR = "/home/aaditya/atelier/synchronous/aaditya/cadquery/scripts/part_scripts/printable_stl_files/armrest_stand"
 
 # Assembly dimensions (must match the cadquery script)
 ARM1_LENGTH = 180.0

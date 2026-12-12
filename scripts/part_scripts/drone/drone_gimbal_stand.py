@@ -102,7 +102,7 @@ fused_stand_2 = duplicate(fused_stand).rotateAboutCenter(cq.Vector(0, 0, 1), 90)
 # show_assembly(y_assembled)
 # show_object(stand_base_center_pillar_1)
 show_object(fused_stand, fused_stand_2)
-# y_assembled.export("export/single_axis_testing_stand.stl", "STL")
-# exporters.export(stand_pillar1, "export/stand_pillar.stl")
+# y_assembled.export("printable_stl_files/single_axis_testing_stand.stl", "STL")
+# exporters.export(stand_pillar1, "printable_stl_files/stand_pillar.stl")
 
 

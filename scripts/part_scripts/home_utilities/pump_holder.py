@@ -21,5 +21,5 @@ final_part = cq.Assembly()
 final_part.add(pump_base, loc=(cq.Location(cq.Vector((0, 0, 0)))), color=cq.Color("blue"), name="pump_base")
 final_part.add(faucet_clamp.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), -90), loc=(cq.Location(cq.Vector((0, pump_base_width/2 - faucet_thickness, faucet_radius + faucet_width/2 + pump_base_height/2 )))), color=cq.Color("red"), name="faucet_clamp")
 
-final_part.export("export/pump_holder.stl", "STL")
+final_part.export("printable_stl_files/pump_holder.stl", "STL")
 show_object(final_part)

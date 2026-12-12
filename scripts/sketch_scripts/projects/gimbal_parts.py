@@ -1,7 +1,7 @@
 from cq_server.ui import ui, show_object
 import sys, os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from core import Component, show, fuse_all, find_junction_edges, attach
+from component_framework import Component, show, fuse_all, find_junction_edges, attach
 from hardware.parts import *
 from features import BearingHousing
 import cadquery as cq
@@ -84,10 +84,10 @@ show(
       # gimbal_stand.plane
     )
 
-os.makedirs("export/drone_gimbal", exist_ok=True)
-cq.exporters.export(fuse_all(column_stand_plate), "export/drone_gimbal/column_stand_plate.stl")
-cq.exporters.export(fuse_all(column_stand), "export/drone_gimbal/column_stand_pad.stl")
-# cq.exporters.export(fuse_all(q3), "export/drone_gimbal/yaw_quarter_arm.stl")
+os.makedirs("exported_parts_and_drawings/drone_gimbal", exist_ok=True)
+cq.exporters.export(fuse_all(column_stand_plate), "exported_parts_and_drawings/drone_gimbal/column_stand_plate.stl")
+cq.exporters.export(fuse_all(column_stand), "exported_parts_and_drawings/drone_gimbal/column_stand_pad.stl")
+# cq.exporters.export(fuse_all(q3), "exported_parts_and_drawings/drone_gimbal/yaw_quarter_arm.stl")
 
 print("✅ Tag-based assembly compiled and exported successfully to " \
-"export/drone_gimbal/gimbal_connector.stl and export/drone_gimbal/yaw_quarter_arm.stl")
+"exported_parts_and_drawings/drone_gimbal/gimbal_connector.stl and exported_parts_and_drawings/drone_gimbal/yaw_quarter_arm.stl")

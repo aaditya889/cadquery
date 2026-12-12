@@ -35,4 +35,4 @@ class AssembledPart():
     return self.original_assembled
 
   def export(self, name):
-    self.original_assembled.export(f"export/{name}.stl", "STL")
+    self.original_assembled.export(f"printable_stl_files/{name}.stl", "STL")

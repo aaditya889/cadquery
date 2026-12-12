@@ -156,4 +156,4 @@ except Exception:
 # ============================================================
 
 show_object(body)
-exporters.export(body, "export/sink_caddy.stl")
+exporters.export(body, "printable_stl_files/sink_caddy.stl")

@@ -76,7 +76,7 @@ def testing():
 
 
 def test_pelvis_data():
-  sheet_data = fetch_data_from_excel('rectum ptv.xlsx', 'Upper', ['distance from left greater trochanter', 'distance from right greater trochanter', 'distance from left si joint', 'distance from right si joint'])
+  sheet_data = fetch_data_from_excel('rectum_planning_target_volume.xlsx', 'Upper', ['distance from left greater trochanter', 'distance from right greater trochanter', 'distance from left si joint', 'distance from right si joint'])
   distance_from_left_greater_trochanter_coordinates = (0, 0)
   distance_from_right_greater_trochanter_coordinates = (0, 1)
   distance_from_left_si_joint_coordinates = (0, 0)
@@ -146,7 +146,7 @@ if __name__ == '__main__':
 # Render the solid
 # show_object(result)
 
-# print(fetch_data_from_excel('rectum ptv.xlsx', 'Sheet1', ['distance from left greater trochanter']))
+# print(fetch_data_from_excel('rectum_planning_target_volume.xlsx', 'Sheet1', ['distance from left greater trochanter']))
 
 
 # Export

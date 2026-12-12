@@ -4,7 +4,7 @@ features/plates.py — Parametric baseplates, mounting brackets, and structural 
 
 from __future__ import annotations
 import cadquery as cq
-from core.base import Component
+from component_framework.base import Component
 from sketches.profiles import rounded_rect
 
 

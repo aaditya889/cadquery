@@ -1,7 +1,7 @@
 """Prop dyno structure: free-standing stability, sliding, blade-off impulse, containment ring, members, bolts.
 
 Run from cadquery/propeller_dynamometer/: python3 dynamometer_structure.py
-Geometry matches the CAD (cadquery/scripts/sketch_scripts/projects/prop_dyno.py); change both together. Loads from dynamometer_sizing.py
+Geometry matches the CAD (cadquery/scripts/sketch_scripts/projects/propeller_dynamometer.py); change both together. Loads from dynamometer_sizing.py
 (requirement 1: 300 N, 30 N·m on the L head) with the 1.5x design factor. Every input marked ASSUMED is to be replaced
 by a measured or datasheet value. Coordinates: x along the thrust axis toward the prop, y left, z up, origin on the floor
 under the twin posts; mm and kg in the geometry, SI in the formulas.
@@ -69,7 +69,7 @@ items += [("portal top tie", rhs_kg_per_m(80, 4) * 2 * y_pp / 1e3, X_DISC, 0, BA
           ("portal beam", rhs_kg_per_m(80, 4) * PORTAL["beam_len"] / 1e3, X_DISC, 0, BASE_TOP + 40)]
 items += [(f"portal foot {s:+d}", rhs_kg_per_m(80, 4) * PORTAL["foot_len"] / 1e3, X_DISC, s * y_pp, FOOT_H + 40)
           for s in (-1, 1)]
-CAD_MASS = 461.0                      # kg, L configuration without fasteners (prop_dyno.py export, 4 Nov 2026)
+CAD_MASS = 461.0                      # kg, L configuration without fasteners (propeller_dynamometer.py export, 4 Nov 2026)
 M = CAD_MASS                          # weight from the CAD; centre of gravity from the member list above
 cg = [sum(m * p[k] for _, m, *p in items) / sum(m for _, m, *_ in items) for k in range(3)]
 W = M * G

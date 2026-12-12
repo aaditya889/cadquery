@@ -50,7 +50,7 @@ y_assembled.add(stand_pillar2, color="green", name="pillar_2")
 # y_assembled.add(y_ball_bearing_cylinder, color="blue", name="ball")
 
 show_object(y_assembled)
-# y_assembled.export("export/testing_stand.stl", "STL")
-exporters.export(stand_pillar1, "export/stand_pillar.stl")
+# y_assembled.export("printable_stl_files/testing_stand.stl", "STL")
+exporters.export(stand_pillar1, "printable_stl_files/stand_pillar.stl")
 
 

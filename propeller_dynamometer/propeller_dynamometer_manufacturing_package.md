@@ -7,9 +7,9 @@ cell and pack rig, explained so that we understand every requirement we place on
 - Numbers: [`dynamometer_sizing.py`](dynamometer_sizing.py) (loads, cells, frequencies, uncertainty) and
   [`dynamometer_structure.py`](dynamometer_structure.py) (stability, blade-off, containment, members, bolts).
 - Geometry, the master for every part: the CadQuery model
-  `cadquery/scripts/sketch_scripts/projects/prop_dyno.py`. Run it to get one STEP file per part, the assembly,
-  `parts.csv`, `fasteners.csv` and `holes.csv` (`export/prop_dyno/<HEAD>/`), and
-  `projects/prop_dyno_drawings.py` for the drawing set (`export/prop_dyno/prop_dyno_drawings.pdf`, one sheet per made or
+  `cadquery/scripts/sketch_scripts/projects/propeller_dynamometer.py`. Run it to get one STEP file per part, the assembly,
+  `parts.csv`, `fasteners.csv` and `holes.csv` (`exported_parts_and_drawings/propeller_dynamometer/<large|small>_head_configuration/`), and
+  `projects/propeller_dynamometer_drawings.py` for the drawing set (`exported_parts_and_drawings/propeller_dynamometer/propeller_dynamometer_part_drawings.pdf`, one sheet per made or
   outsourced part).
 
 Status, 4 Nov 2026: the mechanical design is complete and self-checked (no two parts overlap, no part is unattached, both
@@ -553,7 +553,7 @@ These are needed for a complete machine and are not in the CAD or in a board des
 
 1. **Acquisition board** (2 off: dyno and cell rig) and **cell-rig I/O board** with the linear-load modules: specified in
    the design doc §5 and §12.3; schematics and layouts to do in our KiCad framework, then
-   [the PCB manufacturing package (drone documents)](../../nodemcu/projects/drone_esp32/docs/vendors/pcb_manufacturing.md) applies.
+   [the PCB manufacturing package (drone documents)](../../nodemcu/projects/drone_esp32/documentation/vendor_requirements_and_questions/pcb_manufacturing.md) applies.
 2. **Power path and wiring:** 200 A fuse, precharged contactor, E-stop chain, door interlock, 60 V / 150 A cables, Hall
    current transducer mounting: a wiring diagram and an electrical enclosure.
 3. **Test-cell fence and operator barrier:** welded mesh panels and a polycarbonate viewing window around the stand.

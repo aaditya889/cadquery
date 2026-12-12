@@ -69,7 +69,7 @@ y_assembled.add(wing_pillar2, color="brown", name="wing_pillar2")
 
 show_assembly(y_assembled)
 # show_object(stand_pillar)
-# y_assembled.export("export/single_axis_testing_stand.stl", "STL")
-# exporters.export(stand_pillar1, "export/stand_pillar.stl")
+# y_assembled.export("printable_stl_files/single_axis_testing_stand.stl", "STL")
+# exporters.export(stand_pillar1, "printable_stl_files/stand_pillar.stl")
 
 

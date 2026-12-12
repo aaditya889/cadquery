@@ -336,7 +336,7 @@ export_station.add(storage_box_1["box"], loc=cq.Location(cq.Vector(box1_x, box1_
 export_station.add(storage_box_2["box"], loc=cq.Location(cq.Vector(box2_x, box2_y, z_on_mat)), name="storage_box_2")
 export_station.add(storage_box_3["box"], loc=cq.Location(cq.Vector(box3_x, box3_y, z_on_mat)), name="storage_box_3")
 
-exporters.export(export_station.toCompound(), "export/soldering_station.stl")
+exporters.export(export_station.toCompound(), "printable_stl_files/soldering_station.stl")
 
 # 3. Export lids in a separate file (flat at Z=0 for easy printing)
 export_lids = cq.Assembly()
@@ -344,4 +344,4 @@ export_lids.add(storage_box_1["lid"], loc=cq.Location(cq.Vector(-70, 0, 0)), nam
 export_lids.add(storage_box_2["lid"], loc=cq.Location(cq.Vector(-20, 0, 0)), name="lid_2")
 export_lids.add(storage_box_3["lid"], loc=cq.Location(cq.Vector(45, 0, 0)), name="lid_3")
 
-exporters.export(export_lids.toCompound(), "export/storage_lids.stl")
+exporters.export(export_lids.toCompound(), "printable_stl_files/storage_lids.stl")

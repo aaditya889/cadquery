@@ -306,8 +306,6 @@ def get_X_frame_base(length=pcb_plate_length, width=pcb_plate_width, height=pcb_
 	# fused = fused.faces(">Z").workplane().vertices(fusedV2).circle(2).extrude(10)
 	# sketch1R = cq.Sketch().rect(length, width/2, angle=-45)
 
-	# exporters.export(fusedXYV1, "export/fusedV1.stl")
-	# show_object([fusedV1])
 	# loc1 = fused.faces(">Z").vertices(">X").vertices("<Y").val().location()
 	# show_object(fused.faces(">Z").vertices(">X").vertices("<Y"))
 	# print(loc1.toTuple())
@@ -455,5 +453,5 @@ if __name__ == "__main__":
 	show_object([drone.toCompound(), get_pcb_and_battery_holder()])
 	# show_object([get_vertical_cross_section_arms()])
 	print(drone.toCompound().matrixOfInertia(drone.toCompound()))
-	exporters.export(drone.toCompound(), "export/drone_x.stl")
-	# drone.export("export/drone_x.stl", "STL")
+	exporters.export(drone.toCompound(), "printable_stl_files/drone_x.stl")
+	# drone.export("printable_stl_files/drone_x.stl", "STL")

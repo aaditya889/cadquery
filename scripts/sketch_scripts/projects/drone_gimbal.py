@@ -13,7 +13,7 @@ import sys, os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import cadquery as cq
-from core import Component, show, fuse_all, find_junction_edges, attach
+from component_framework import Component, show, fuse_all, find_junction_edges, attach
 from sketches import rounded_rect
 from features import BearingHousing
 
@@ -124,6 +124,6 @@ show(
 )
 
 # Export watertight monolithic STL
-os.makedirs("export", exist_ok=True)
-cq.exporters.export(fused_stand, "export/drone_gimbal_stand.stl")
-print("✅ Tag-based assembly compiled and exported successfully to export/drone_gimbal_stand.stl")
+os.makedirs("exported_parts_and_drawings", exist_ok=True)
+cq.exporters.export(fused_stand, "exported_parts_and_drawings/drone_gimbal_stand.stl")
+print("✅ Tag-based assembly compiled and exported successfully to exported_parts_and_drawings/drone_gimbal_stand.stl")

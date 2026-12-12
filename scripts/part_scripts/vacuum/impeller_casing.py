@@ -31,6 +31,6 @@ assembled_casing.add(main_casing_l_cover, color=cq.Color(1, 0.5, 0), name="main_
 assembled_casing.add(sucker_tube, color=cq.Color(0, 0, 1), name="sucker_tube")
 assembled_casing.add(outhole_tube, color=cq.Color(0, 1, 1), name="outhole_tube")
 
-assembled_casing.export('./export/impeller_casing.stl')
+assembled_casing.export('./printable_stl_files/impeller_casing.stl')
 # main_casing = main_casing.add(sucker)
 show_object(assembled_casing)
