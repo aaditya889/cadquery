@@ -6,31 +6,25 @@ from hardware.parts import *
 from features import BearingHousing
 import cadquery as cq
 
-gimbal_connector = InnerGimbalConnector(length=50.0, width=50.0, height=150.0, connectorLength=40, connectorWidth=40, connectorDepth=40, bearing="6000",name="gConn1")
-quarter_arm = GimbalQuarterCurve(length=40, width=40, radius=200, connectorDepth=40, connectorLength=40, connectorWidth=40, name="quarterConn1")
+gimbal_joint = ConnectorSpec(length=40, width=40, depth=40)
+gimbal_connector = InnerGimbalConnector(length=50.0, width=50.0, height=150.0, connector=gimbal_joint, bearing="6000",name="gConn1")
+quarter_arm = GimbalQuarterCurve(length=40, width=40, radius=200, connector=gimbal_joint, name="quarterConn1")
 
 
-yaw_connector_meas = {
-  "length": 120,
-  "width": 50,
-  "height": 100,
-  "connectorLength": 40,
-  "connectorWidth": 32,
-  "connectorDepth": 40,
-  "armRadius": 215
-}
+yaw_connector_meas = {"length": 120, "width": 50, "height": 100, "armRadius": 215}
+yaw_joint = ConnectorSpec(length=40, width=32, depth=40)
 
-yaw_gimbal_extender = YawQuarterCurveExtender(length=yaw_connector_meas["connectorLength"]+10, width=yaw_connector_meas["connectorWidth"]+20, height=60, connectorDepth=yaw_connector_meas["connectorDepth"], connectorLength=yaw_connector_meas["connectorLength"], connectorWidth=yaw_connector_meas["connectorWidth"], name="yawExtender")
-yaw_connector = InnerGimbalConnector(length=yaw_connector_meas["height"], width=yaw_connector_meas["width"], height=yaw_connector_meas["length"], connectorLength=yaw_connector_meas["connectorLength"], connectorWidth=yaw_connector_meas["connectorWidth"], connectorDepth=yaw_connector_meas["connectorDepth"], bearing="6000",name="yawConnector")
-yaw_quarter_arm = YawQuarterCurve(length=yaw_connector_meas["connectorLength"], width=yaw_connector_meas["connectorWidth"], radius=yaw_connector_meas["armRadius"], connectorDepth=yaw_connector_meas["connectorDepth"], connectorLength=yaw_connector_meas["connectorLength"], connectorWidth=yaw_connector_meas["connectorWidth"], name="yawQuarterArm")
-yaw_gimbal_extender_long = YawQuarterCurveExtenderLong(length=yaw_connector_meas["connectorLength"]+10, width=yaw_connector_meas["connectorWidth"]+20, height=170, connectorDepth=yaw_connector_meas["connectorDepth"], connectorLength=yaw_connector_meas["connectorLength"], connectorWidth=yaw_connector_meas["connectorWidth"], name="yawExtender")
+yaw_gimbal_extender = YawQuarterCurveExtender(length=yaw_joint.length+10, width=yaw_joint.width+20, height=60, connector=yaw_joint, name="yawExtender")
+yaw_connector = InnerGimbalConnector(length=yaw_connector_meas["height"], width=yaw_connector_meas["width"], height=yaw_connector_meas["length"], connector=yaw_joint, bearing="6000",name="yawConnector")
+yaw_quarter_arm = YawQuarterCurve(length=yaw_joint.length, width=yaw_joint.width, radius=yaw_connector_meas["armRadius"], connector=yaw_joint, name="yawQuarterArm")
+yaw_gimbal_extender_long = YawQuarterCurveExtenderLong(length=yaw_joint.length+10, width=yaw_joint.width+20, height=170, connector=yaw_joint, name="yawExtender")
 
-drone_stand = DroneStand(length=160, width=160, height=15, connectorLength=15, connectorWidth=30, connectorDepth=40, radius=10, droneLength = 140, droneWidth=82, droneDepth = 2, name="droneStand")
+drone_stand = DroneStand(length=160, width=160, height=15, connector=ConnectorSpec(length=15, width=30, depth=40), radius=10, droneLength = 140, droneWidth=82, droneDepth = 2, name="droneStand")
 gimbal_stand = GimbalStand(length=130, width=130, height=30, rodConnectorDepth=60, rodConnectorRadius=20, name="gimbalStand")
 column_stand = TetherColumn(length=91, width=91, height=2, rodConnectorLength=100, rodConnectorRadius=10, eyeRadius= 7, eyeTubeRadius= 3, eyeSink=6, name="tetherStand")
 column_stand_plate = TetherPlate(length=40, width=40, height=4, eyeRadius= 9, eyeTubeRadius= 5, eyeSink=4, name="tetherPlate")
 
-# quarter_arm_test = GimbalQuarterCurve(length=40, width=40, radius=200, connectorDepth=40, connectorLength=40, connectorWidth=40, name="quarterArmTest")
+# quarter_arm_test = GimbalQuarterCurve(length=40, width=40, radius=200, connector=gimbal_joint, name="quarterArmTest")
 # b1 = BearingHousing(bearing="608", wall_thickness=3.0, clearance=0.2, name="Bearing1")
 # b2 = BearingHousing(bearing="608", wall_thickness=3.0, clearance=0.2, name="Bearing2")
 

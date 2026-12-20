@@ -1,0 +1,18 @@
+{
+  "model_layers_count": 200,
+  "cost": 0,
+  "currency": "€",
+  "print_time": 4180.59,
+  "volume": 0,
+  "weight": 0,
+  "sub_estimated_infos": [
+    {
+      "model_layers_count": 200,
+      "estimated_cost": 0,
+      "estimated_cost_currency": "€",
+      "estimated_time": 4180.59,
+      "estimated_volume": 0,
+      "estimated_weight": 0
+    }
+  ]
+}

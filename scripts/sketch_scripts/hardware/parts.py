@@ -5,12 +5,23 @@ from sketches import *
 from features import BearingHousing
 from hardware.standards import BEARINGS
 from operations.slots import *
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class ConnectorSpec:
+  """The square connector that joins gimbal parts: its cross-section (length x width) and how deep it goes in."""
+  length: float
+  width: float
+  depth: float
+
 
 class InnerGimbalConnector(Component):
   bearing = "608"
   bearing_tolerance = 0.2
 
-  def __init__(self, length: float, width: float, height: float, connectorLength: float, connectorWidth: float, connectorDepth: float, bearing="608", name="gimbalConnector") -> None:
+  def __init__(self, length: float, width: float, height: float, connector: ConnectorSpec, bearing="608", name="gimbalConnector") -> None:
+    connectorLength, connectorWidth, connectorDepth = connector.length, connector.width, connector.depth
     super().__init__(name)
     self.length = length
     self.width = width
@@ -62,7 +73,8 @@ class InnerGimbalConnector(Component):
 class GimbalQuarterCurve(Component):
   connector_tolerance = 0.2
 
-  def __init__(self, length: float, width: float, radius: float, connectorDepth: float, connectorLength: float, connectorWidth: float, arcDegrees: float = 90, name="gimbalQuarterCurve") -> None:
+  def __init__(self, length: float, width: float, radius: float, connector: ConnectorSpec, arcDegrees: float = 90, name="gimbalQuarterCurve") -> None:
+    connectorLength, connectorWidth, connectorDepth = connector.length, connector.width, connector.depth
     super().__init__(name)
     self.length = length
     self.width = width
@@ -108,7 +120,8 @@ class YawQuarterCurve(Component):
   connector_tolerance = 0.2
   bearing_tolerance = 0.1
 
-  def __init__(self, length: float, width: float, radius: float, connectorDepth: float, connectorLength: float, connectorWidth: float, arcDegrees: float = 90, bearing = "608", name="gimbalQuarterCurve") -> None:
+  def __init__(self, length: float, width: float, radius: float, connector: ConnectorSpec, arcDegrees: float = 90, bearing = "608", name="gimbalQuarterCurve") -> None:
+    connectorLength, connectorWidth, connectorDepth = connector.length, connector.width, connector.depth
     super().__init__(name)
     self.length = length
     self.width = width
@@ -141,7 +154,7 @@ class YawQuarterCurve(Component):
         .extrude(self.connector_depth)
       )
 
-    pivot_connector = InnerGimbalConnector(length=self.length, width=self.width, height=self.connector_depth, connectorLength=self.connectorLength, connectorWidth=self.connectorWidth, connectorDepth=0.01, bearing="6000",name="yawBearing")
+    pivot_connector = InnerGimbalConnector(length=self.length, width=self.width, height=self.connector_depth, connector=ConnectorSpec(self.connectorLength, self.connectorWidth, 0.01), bearing="6000",name="yawBearing")
     pivot_connector = pivot_connector.build().rotateAboutCenter(cq.Vector(0, 1, 0), 90)
     
     # print(gimbal_hand.faces(">X").workplane(centerOption="CenterOfMass").val().Center())
@@ -158,7 +171,8 @@ class YawQuarterCurveExtender(Component):
   connector_tolerance = 0.2
   bearing_tolerance = 0.1
 
-  def __init__(self, length: float, width: float, height: float, connectorDepth: float, connectorLength: float, connectorWidth: float, name="gimbalQuarterCurve") -> None:
+  def __init__(self, length: float, width: float, height: float, connector: ConnectorSpec, name="gimbalQuarterCurve") -> None:
+    connectorLength, connectorWidth, connectorDepth = connector.length, connector.width, connector.depth
     super().__init__(name)
     self.length = length
     self.width = width
@@ -334,7 +348,8 @@ class TetherPlate(Component):
 
 class DroneStand(Component):
 
-  def __init__(self, length: float, width: float, height: float, radius: float, connectorLength: float, connectorWidth: float, connectorDepth: float, droneLength: float, droneWidth: float, droneDepth: float, name="droneStand") -> None:
+  def __init__(self, length: float, width: float, height: float, radius: float, connector: ConnectorSpec, droneLength: float, droneWidth: float, droneDepth: float, name="droneStand") -> None:
+    connectorLength, connectorWidth, connectorDepth = connector.length, connector.width, connector.depth
     super().__init__(name)
     self.length = length
     self.width = width
@@ -429,7 +444,8 @@ class YawQuarterCurveExtenderLong(Component):
   connector_tolerance = 0.2
   bearing_tolerance = 0.1
 
-  def __init__(self, length: float, width: float, height: float, connectorDepth: float, connectorLength: float, connectorWidth: float, name="gimbalQuarterCurve") -> None:
+  def __init__(self, length: float, width: float, height: float, connector: ConnectorSpec, name="gimbalQuarterCurve") -> None:
+    connectorLength, connectorWidth, connectorDepth = connector.length, connector.width, connector.depth
     super().__init__(name)
     self.length = length
     self.width = width

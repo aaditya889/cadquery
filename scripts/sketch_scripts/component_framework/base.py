@@ -1,5 +1,5 @@
 """
-core/base.py — Base class for all parametric CAD components.
+component_framework/base.py — Base class for all parametric CAD components.
 
 A Component has:
 - local geometry, built once by `_build()` and cached (`build()`);
@@ -16,6 +16,7 @@ import cadquery as cq
 from cadquery import exporters
 from .booleans import to_workplane
 from .ports import Port, attach
+from .printing import print_position, unsupported_faces
 
 
 class Component(ABC):
@@ -115,7 +116,7 @@ class Component(ABC):
     # ── Placement ──
     def mate(self, my_port: str, to, to_port: str | None = None, invert: bool = False) -> Component:
         """
-        Places this component so `my_port` coincides with the target frame (see core.ports.attach).
+        Places this component so `my_port` coincides with the target frame (see component_framework.ports.attach).
 
         Usage:
             pillar.mate("bottom_mount", to=base, to_port="pillar_mount_left")
@@ -137,14 +138,20 @@ class Component(ABC):
         return self
 
     # ── Export ──
-    def export(self, filepath: str, export_type: str = "STL") -> str:
-        """Exports the placed component to STL or STEP, creating parent directories."""
+    def export(self, filepath: str, export_type: str = "STL", face_down=None) -> str:
+        """Exports the placed component to STL or STEP, creating parent directories. With `face_down` (a direction
+        in the part's own axes) it exports the part in its print position instead: that direction pointing at the
+        build plate, lying on z = 0, so the slicer opens it ready to print."""
         dir_name = os.path.dirname(filepath)
         if dir_name:
             os.makedirs(dir_name, exist_ok=True)
-        solid = self.world()
+        solid = self.world() if face_down is None else print_position(self.build(), face_down)
         if export_type.upper() in ("STEP", "STP"):
             exporters.export(solid, filepath, exporters.ExportTypes.STEP)
         else:
             exporters.export(solid, filepath)
         return filepath
+
+    def print_problems(self, face_down, max_width: float = 3.0) -> list[str]:
+        """Faces wider than `max_width` mm that would print over nothing with `face_down` on the plate; [] if none."""
+        return unsupported_faces(print_position(self.build(), face_down), max_width)

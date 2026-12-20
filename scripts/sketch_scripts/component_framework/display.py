@@ -1,5 +1,5 @@
 """
-core/display.py — Universal, crash-proof viewer for cq-server and OCP CAD Viewer.
+component_framework/display.py — Universal, crash-proof viewer for cq-server and OCP CAD Viewer.
 
 Solves the cq-server assembly tessellation bug where show_object(cq.Assembly)
 crashes or renders colorless models. Automatically extracts individual solids,

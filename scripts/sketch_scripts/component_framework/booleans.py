@@ -1,5 +1,5 @@
 """
-core/booleans.py — Robust solid manipulation, fusing, and junction edge selection.
+component_framework/booleans.py — Robust solid manipulation, fusing, and junction edge selection.
 
 Provides seamless fusion of mixed types (Workplane, Assembly, Compound), deep copying,
 and automated seam/junction edge detection for filleting assembly interfaces.

@@ -1,0 +1,10 @@
+{"controls": [
+  {"label": "Rebuild", "run": ["python3", "exposure_corner_stop.py"], "models": ["exposure_corner_stop.stl", "pin_fit_test.stl"]},
+  {"label": "Rebuild", "run": ["python3", "measuring_hole_drill_template.py"], "models": ["measuring_hole_drill_template.stl"]},
+  {"label": "Rebuild", "run": ["python3", "microscope_arm_holder.py"], "models": ["microscope_arm_holder.stl", "microscope_arm_adapter.stl", "socket_fit_test.stl"]},
+  {"label": "Rebuild", "run": ["python3", "sliding_microscope_holder.py"], "models": ["sliding_microscope_holder.stl", "sliding_holder_rail.stl", "socket_carriage.stl", "clamp_bar.stl", "sliding_microscope_holder.assembly.json"]},
+  {"label": "Show it moving", "run": ["python3", "show_fixture_motion.py", "sliding_microscope_holder"], "models": ["sliding_microscope_holder.stl", "sliding_holder_rail.stl", "socket_carriage.stl", "clamp_bar.stl", "sliding_microscope_holder.assembly.json"], "animation": "sliding_microscope_holder_motion.gif"},
+  {"label": "Rebuild", "run": ["python3", "sliding_drill_template.py"], "models": ["sliding_drill_template.stl", "drill_guide_carriage.stl", "template_clamp_bar.stl", "sliding_drill_template.assembly.json"]},
+  {"label": "Show it moving", "run": ["python3", "show_fixture_motion.py", "sliding_drill_template"], "models": ["sliding_drill_template.stl", "drill_guide_carriage.stl", "template_clamp_bar.stl", "sliding_drill_template.assembly.json"], "animation": "sliding_drill_template_motion.gif"},
+  {"label": "Check all fixtures together", "run": ["python3", "fixtures_assembly.py"], "models": ["exposure_corner_stop.stl", "measuring_hole_drill_template.stl", "microscope_arm_holder.stl", "microscope_arm_adapter.stl", "sliding_microscope_holder.stl", "sliding_holder_rail.stl", "socket_carriage.stl", "clamp_bar.stl", "sliding_drill_template.stl", "drill_guide_carriage.stl", "template_clamp_bar.stl"]}
+]}

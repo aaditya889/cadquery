@@ -1,5 +1,5 @@
 """
-core/ports.py — Named attachment frames (Ports) and mating.
+component_framework/ports.py — Named attachment frames (Ports) and mating.
 
 A Port is an immutable frame (origin, in-plane x direction, normal) stored as one cq.Location, in its component's
 LOCAL coordinates. Mating never moves geometry or ports: it only sets the child component's `location`.
@@ -84,25 +84,62 @@ class Port:
         return f"<Port '{self.name}' origin=({o.x:.3f}, {o.y:.3f}, {o.z:.3f}) normal=({z.x:.3f}, {z.y:.3f}, {z.z:.3f})>"
 
 
-def _frame(target, port_name: str | None) -> cq.Location:
-    """Resolve a mating target to a frame: a Component + port name (world), a Port, a Location or a Plane (as given)."""
+def frame_of(target, port_name: str | None = None, along=None) -> cq.Location:
+    """
+    Any place on a part, as one frame (origin, x direction, normal). Every feature and every mate takes its `at` / `to`
+    through this, so anything that marks a place works everywhere:
+
+        a cq.Location or cq.Plane      used as given
+        a Port                         its frame
+        a Component + port name        that port, placed (world)
+        a cq.Face                      its centre (a curved face: the middle of its surface); normal pointing out of
+                                       the solid; x along `along` if given, else along the face's longest straight edge
+        a cq.Workplane                 its selected face (e.g. part.faces(">Z")), else its plane
+
+    `along` (a direction) sets the frame's x direction where the target leaves it open.
+    """
+    if isinstance(target, cq.Workplane):
+        faces = [o for o in target.objects if isinstance(o, cq.Face)]
+        target = faces[0] if faces else target.plane
     if isinstance(target, cq.Location):
         return target
     if isinstance(target, cq.Plane):
         return cq.Location(target)
     if isinstance(target, Port):
         return target.loc
+    if isinstance(target, cq.Face):
+        if target.geomType() == "PLANE":
+            centre = target.Center()
+            normal = target.normalAt(centre)
+        else:                       # a curved face's centre of mass lies off the surface (on a cylinder's axis):
+            u0, u1, v0, v1 = target._uvBounds()          # take the middle of its surface instead
+            normal, centre = target.normalAt((u0 + u1) / 2, (v0 + v1) / 2)
+        if along is None:
+            straight = [e for e in target.Edges() if e.geomType() == "LINE"]
+            if straight:
+                longest = max(straight, key=lambda e: e.Length())
+                along = longest.endPoint() - longest.startPoint()
+        x_dir = None
+        if along is not None:
+            a = along if isinstance(along, cq.Vector) else cq.Vector(*along)
+            a = a - normal * a.dot(normal)               # into the face's plane
+            x_dir = a if a.Length > 1e-9 else None
+        return cq.Location(cq.Plane(origin=centre, xDir=x_dir, normal=normal))
     if port_name is None:
         raise ValueError(f"Mating to {target!r} needs a port name.")
     return target.location * target.local_port(port_name).loc
+
+
+def _frame(target, port_name: str | None) -> cq.Location:
+    return frame_of(target, port_name)
 
 
 def attach(child: Component, child_port: str, to, to_port: str | None = None, invert: bool = False) -> None:
     """
     Places `child` so that its port `child_port` coincides with the target frame.
 
-    `to` is a Component (with `to_port`, resolved in world coordinates), or a Port / cq.Location / cq.Plane used as
-    given. Inside a parent's `_build`, pass the parent's LOCAL port (self.local_port(...)) so the child is placed in
+    `to` is a Component (with `to_port`, resolved in world coordinates), or anything frame_of() takes: a Port,
+    cq.Location, cq.Plane, cq.Face or a cq.Workplane with a face selected. Inside a parent's `_build`, pass the parent's LOCAL port (self.local_port(...)) so the child is placed in
     the parent's own frame. `invert=True` mates face to face: the child's frame is turned 180° about its x axis, so
     the normals oppose. Only `child.location` changes; nothing is mutated, so repeating a mate is harmless.
     """

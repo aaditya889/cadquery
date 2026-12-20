@@ -1,0 +1,28 @@
+{
+ "name": "sliding_drill_template",
+ "parts": [
+  {
+   "name": "slidingDrillTemplate",
+   "print_file": "sliding_drill_template.stl",
+   "assembled_file": "sliding_drill_template_assembly/slidingDrillTemplate.stl",
+   "colour": "orange"
+  },
+  {
+   "name": "drillGuideCarriage",
+   "print_file": "drill_guide_carriage.stl",
+   "assembled_file": "sliding_drill_template_assembly/drillGuideCarriage.stl",
+   "colour": "tomato"
+  },
+  {
+   "name": "templateClampBar",
+   "print_file": "template_clamp_bar.stl",
+   "assembled_file": "sliding_drill_template_assembly/templateClampBar.stl",
+   "colour": "gold"
+  }
+ ],
+ "context": [],
+ "commands": {
+  "build": "python3 sliding_drill_template.py",
+  "show_motion": "python3 show_fixture_motion.py sliding_drill_template"
+ }
+}

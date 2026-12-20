@@ -1,0 +1,11 @@
+{
+ "supports": "none",
+ "pad_mode": "below",
+ "pad_thickness": 2.0,
+ "support_tree": "default",
+ "elevation": 5.0,
+ "printer": "",
+ "print_profile": "",
+ "resin": "",
+ "output_folder": ""
+}

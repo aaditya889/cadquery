@@ -1,0 +1,382 @@
+{
+  "version": "3",
+  "machine_type": {
+    "version": "3",
+    "name": "Anycubic Photon Mono 4 Ultra",
+    "key_suffix": "pm4u",
+    "key_image_format": "pwszImg",
+    "res_x": 9024,
+    "res_y": 5120,
+    "xy_pixel": 17,
+    "xy_pixel_y": 17,
+    "rotate_z": 0,
+    "max_samples": 16,
+    "property": 119,
+    "print_xsize": 153.408,
+    "print_ysize": 87.04,
+    "print_zsize": 165,
+    "max_file_version": 518,
+    "prev_back_color": [
+      0,
+      0.28,
+      0.39
+    ],
+    "prev_model_color": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "prev_supports_color": [
+      0.07,
+      0.93,
+      0.93
+    ],
+    "prev_image_size": [
+      224,
+      168
+    ],
+    "child_screen": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 9024,
+        "height": 5120
+      }
+    ],
+    "prev2_back_color": [
+      0.08,
+      0.11,
+      0.16
+    ],
+    "prev2_image_size": [
+      336,
+      252
+    ],
+    "raster_segments_capacity": 0,
+    "raster_antialiasing": 8,
+    "cloudprev_back_color": [
+      0,
+      0.28,
+      0.39
+    ],
+    "cloudprev_imag_size": [
+      800,
+      600
+    ],
+    "print_platform_zheights": [
+      0
+    ]
+  },
+  "machine_extern": {
+    "version": "3",
+    "alias": "Anycubic Photon Mono 4 Ultra",
+    "picture": "AnycubicPhotonMono4Ultra.png",
+    "cloud_property": 0,
+    "device_cn_code": "",
+    "factory_resins": [
+      {
+        "version": "2",
+        "property": {
+          "version": "3",
+          "code": "10",
+          "currency": "€",
+          "price": 25,
+          "type": "Standard resin",
+          "volume": 1000,
+          "subfunc_code": 0,
+          "density": 1.2,
+          "target_temperature": 25,
+          "film_name": "NFEP",
+          "name": "default_resin"
+        },
+        "depth_penetration_curve": {
+          "zthick_min": 0.01,
+          "zthick_max": 0.2,
+          "light_intensity": 9000,
+          "safety_coefficient": 1.6,
+          "current_tempcurve_selector": 0,
+          "temperature_coefficients": [
+            {
+              "temperature": 10,
+              "x_coefficient": 184.27,
+              "y_compensation": 1675.8
+            },
+            {
+              "temperature": 25,
+              "x_coefficient": 197.78,
+              "y_compensation": 1803.2
+            },
+            {
+              "temperature": 35,
+              "x_coefficient": 161.19,
+              "y_compensation": 1417.3
+            },
+            {
+              "temperature": 45,
+              "x_coefficient": 167.31,
+              "y_compensation": 1480.9
+            },
+            {
+              "temperature": 55,
+              "x_coefficient": 166.76,
+              "y_compensation": 1474.1
+            }
+          ]
+        },
+        "slice_extpara": {
+          "version": "3",
+          "multi_state_used": 0,
+          "transition_layercount": 0,
+          "transition_type": 0,
+          "multi_state_paras": {
+            "bott_0": {
+              "height": 5,
+              "up_speed": 2,
+              "down_speed": 3
+            },
+            "bott_1": {
+              "height": 4,
+              "up_speed": 3,
+              "down_speed": 3
+            },
+            "normal_0": {
+              "height": 3,
+              "up_speed": 2,
+              "down_speed": 2
+            },
+            "normal_1": {
+              "height": 5,
+              "up_speed": 6,
+              "down_speed": 6
+            }
+          },
+          "exposure_compensate": 0,
+          "intelli_mode": 0,
+          "max_acceleration": 2,
+          "separate_support_exposure_delayed": 0,
+          "material_scale_coeffs": [],
+          "material_scale_coeffs_mode": 0,
+          "material_scale_xyz": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "slicepara": {
+          "anti_count": 1,
+          "blur_level": 0,
+          "bott_layers": 4,
+          "bott_off_time": 0,
+          "bott_time": 30,
+          "bott_wait_before_lift": 0,
+          "bott_time_dual": 30,
+          "exposure_time": 3,
+          "wait_before_lift": 0,
+          "gray_level": 0,
+          "off_time": 0.5,
+          "use_indivi_layerpara": 0,
+          "use_random_erode": 0,
+          "zthick": 0.05,
+          "zup_height": 6,
+          "zup_speed": 6,
+          "zdown_speed": 6,
+          "bott_wait_after_lift": 0,
+          "wait_after_lift": 0
+        }
+      }
+    ],
+    "user_resins": [
+      {
+        "version": "2",
+        "property": {
+          "version": "3",
+          "code": "10",
+          "currency": "€",
+          "price": 25,
+          "type": "Standard resin",
+          "volume": 1000,
+          "subfunc_code": 0,
+          "density": 1.2,
+          "target_temperature": 25,
+          "film_name": "NFEP",
+          "name": "default_resin"
+        },
+        "depth_penetration_curve": {
+          "zthick_min": 0.01,
+          "zthick_max": 0.2,
+          "light_intensity": 9000,
+          "safety_coefficient": 1.6,
+          "current_tempcurve_selector": 0,
+          "temperature_coefficients": [
+            {
+              "temperature": 10,
+              "x_coefficient": 184.27,
+              "y_compensation": 1675.8
+            },
+            {
+              "temperature": 25,
+              "x_coefficient": 197.78,
+              "y_compensation": 1803.2
+            },
+            {
+              "temperature": 35,
+              "x_coefficient": 161.19,
+              "y_compensation": 1417.3
+            },
+            {
+              "temperature": 45,
+              "x_coefficient": 167.31,
+              "y_compensation": 1480.9
+            },
+            {
+              "temperature": 55,
+              "x_coefficient": 166.76,
+              "y_compensation": 1474.1
+            }
+          ]
+        },
+        "slice_extpara": {
+          "version": "3",
+          "multi_state_used": 0,
+          "transition_layercount": 0,
+          "transition_type": 0,
+          "multi_state_paras": {
+            "bott_0": {
+              "height": 8,
+              "up_speed": 1,
+              "down_speed": 1.5
+            },
+            "bott_1": {
+              "height": 0,
+              "up_speed": 5,
+              "down_speed": 1.33
+            },
+            "normal_0": {
+              "height": 8,
+              "up_speed": 1.5,
+              "down_speed": 1.5
+            },
+            "normal_1": {
+              "height": 0,
+              "up_speed": 5,
+              "down_speed": 1.33
+            }
+          },
+          "exposure_compensate": 0,
+          "intelli_mode": 0,
+          "max_acceleration": 2,
+          "separate_support_exposure_delayed": 0,
+          "material_scale_coeffs": [],
+          "material_scale_coeffs_mode": 0,
+          "material_scale_xyz": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "slicepara": {
+          "anti_count": 1,
+          "blur_level": 0,
+          "bott_layers": 10,
+          "bott_off_time": 4,
+          "bott_time": 35,
+          "bott_wait_before_lift": 0,
+          "bott_time_dual": 35,
+          "exposure_time": 3,
+          "wait_before_lift": 0,
+          "gray_level": 0,
+          "off_time": 4,
+          "use_indivi_layerpara": 0,
+          "use_random_erode": 0,
+          "zthick": 0.05,
+          "zup_height": 8,
+          "zup_speed": 1.5,
+          "zdown_speed": 1.5,
+          "bott_wait_after_lift": 0,
+          "wait_after_lift": 0
+        }
+      }
+    ],
+    "active_resins": [
+      "default_resin"
+    ],
+    "firmware_calc_print_time": 1,
+    "firmware_calc_print_time_paras": {
+      "version": "2",
+      "MACHINE_AXIS_STEPS_PER_UNIT": [
+        100,
+        100,
+        3200,
+        94
+      ],
+      "MACHINE_BLOCK_BUFFER_SIZE": 32,
+      "MACHINE_DEFAULT_ACCELERATION": 1000,
+      "MACHINE_DEFAULT_MINSEGMENTTIME": 20000,
+      "MACHINE_DEFAULT_XYJERK": 20,
+      "MACHINE_DEFAULT_ZJERK": 0.2,
+      "MACHINE_GENERATE_FRAME_TIME": 450,
+      "MACHINE_MAX_ACCELERATION": [
+        1000,
+        1000,
+        160,
+        1000
+      ],
+      "MACHINE_MAX_FEEDRATE": [
+        200,
+        200,
+        20,
+        45
+      ],
+      "MACHINE_MAX_STEP_FREQUENCY": 256000,
+      "MACHINE_MINIMUM_PLANNER_SPEED": 0.5,
+      "MACHINE_NOR_LAYER_DOWN_HEIGHT_DIV": 0.25,
+      "MACHINE_NOR_LAYER_DOWN_SPEED_DIV": 0.5,
+      "MACHINE_NOR_LAYER_UP_HEIGHT_DIV": 0.25,
+      "MACHINE_NOR_LAYER_UP_SPEED_DIV": 0.5,
+      "MACHINE_STEP_MUL": 1,
+      "MACHINE_TIME_COMPENSATE": 0,
+      "MACHINE_TIM_PRES": 30,
+      "MACHINE_TIM_RCC_CLK": 60,
+      "FUNCTION": 1,
+      "MACHINE_MODE_ACCELERATION": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "LAYER_COMPENSATE": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "HEIGHT_COMPENSATE": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "TIMES_COMPENSATE": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "firmware_calc_exp_time_paras": {
+      "precision_range_branch": [
+        0,
+        5,
+        25
+      ],
+      "precision_per_volume": 5,
+      "precision_coeff_value": [
+        0.024,
+        0.01,
+        -0.2
+      ],
+      "energy_coeff": 0,
+      "machine_exposure_ton": 0.4
+    }
+  }
+}

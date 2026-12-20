@@ -158,5 +158,6 @@ floor_face = stand.faces(cq.selectors.NearestToPointSelector(plane.origin.toTupl
 - [x] Bug 4: register slot planes as ports
 - [x] Add checks for port positions after mating (`tests/test_core.py`, runs with or without pytest)
 - [x] Untrack `__pycache__` from git
-- [ ] `@dataclass` parameter objects for the existing parts in `hardware/parts.py`
-- [ ] Output a `cq.Assembly` from the port/mate layer
+- [x] `@dataclass` parameter objects for the existing parts in `hardware/parts.py` (`ConnectorSpec`, 13 Dec 2026; all 11 gimbal parts checked identical in volume, size and ports)
+- [x] Output a `cq.Assembly` from the port/mate layer (`assemble()` / `export_assembly()`, 13 Dec 2026)
+- [x] Rename leftovers: module docstrings still said `core/` after the folder became `component_framework/` (13 Dec 2026)

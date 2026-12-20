@@ -1,0 +1,51 @@
+{
+ "name": "sliding_microscope_holder",
+ "parts": [
+  {
+   "name": "slidingHolderFrame",
+   "print_file": "sliding_microscope_holder.stl",
+   "assembled_file": "sliding_microscope_holder_assembly/slidingHolderFrame.stl",
+   "colour": "orange"
+  },
+  {
+   "name": "slidingHolderRail",
+   "print_file": "sliding_holder_rail.stl",
+   "assembled_file": "sliding_microscope_holder_assembly/slidingHolderRail.stl",
+   "colour": "darkorange"
+  },
+  {
+   "name": "socketCarriage",
+   "print_file": "socket_carriage.stl",
+   "assembled_file": "sliding_microscope_holder_assembly/socketCarriage.stl",
+   "colour": "tomato"
+  },
+  {
+   "name": "clampBar",
+   "print_file": "clamp_bar.stl",
+   "assembled_file": "sliding_microscope_holder_assembly/clampBar.stl",
+   "colour": "gold"
+  },
+  {
+   "name": "microscopeArmAdapter",
+   "print_file": "microscope_arm_adapter.stl",
+   "assembled_file": "sliding_microscope_holder_assembly/microscopeArmAdapter.stl",
+   "colour": "gold"
+  }
+ ],
+ "context": [
+  {
+   "name": "exposureCornerStop",
+   "assembled_file": "sliding_microscope_holder_assembly/exposureCornerStop.stl",
+   "colour": "lightsteelblue"
+  },
+  {
+   "name": "photonMono4Ultra",
+   "assembled_file": "sliding_microscope_holder_assembly/photonMono4Ultra.stl",
+   "colour": "gray"
+  }
+ ],
+ "commands": {
+  "build": "python3 sliding_microscope_holder.py",
+  "show_motion": "python3 show_fixture_motion.py sliding_microscope_holder"
+ }
+}
