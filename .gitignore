@@ -1,2 +1,3 @@
 *.pyc
 resin_printing/.slicing_*/
+pcb_exposure_fixtures/print_files/previews/
