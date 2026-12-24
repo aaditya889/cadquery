@@ -2,6 +2,8 @@
 
     python3 exposure_corner_stop.py            -> exposure_corner_stop.stl, pin_fit_test.stl
     python3 measuring_hole_drill_template.py   -> measuring_hole_drill_template.stl
+    python3 alignment_test_drill_template.py   -> alignment_test_drill_template.stl (the alignment test piece: three holes)
+    python3 press_plate.py                     -> press_plate.stl (holds the board still and flat, with steel bars)
     python3 microscope_arm_holder.py           -> microscope_arm_holder.stl, microscope_arm_adapter.stl, socket_fit_test.stl
     python3 fixtures_assembly.py               -> every part on the printer: all checks, a picture, one STEP file
 
@@ -127,6 +129,41 @@ ADAPTER_FRONT_BOLT_INSET = 9.5          # CHOSEN 17 Dec 2026: the front pair, fu
                                         # frame's beam (at 6.0 they broke through its front edge once the arm's position
                                         # was corrected; adapters printed before then have them at 6.0)
 MIN_NUT_WALL = 2.0                      # CHOSEN: least resin between a nut pocket and a part's outer face
+
+# ---- alignment test piece (alignment_test_drill_template.py; kicad/pcb_fabrication_automation/alignment_test_piece) ----
+# A third hole far from the line through the two measuring holes, with a copper ring around it in the test artwork: after
+# an aligned exposure, the ring's centre against the hole's centre is the true registration error there, away from the
+# measuring windows (which harden a copper square round each measuring hole and so can't show it).
+ALIGNMENT_TEST_HOLE = (37.5, 40.0)      # CHOSEN: midway along, 35.5 mm across from the measuring-hole line (a turn shows
+                                        # most here), 10 mm inside a 50 mm blank's far edge, far outside both 6 mm windows
+ALIGNMENT_TEST_BLANK = (75.0, 50.0)     # CHOSEN: the blank, along the end face x along the side face (the plug's blank)
+
+# ---- press plate (press_plate.py) -----------------------------------------------------------------------------------
+# Lies loose on the board's back from the moment the board is pushed into the stopper's corner until the exposure ends,
+# so the board can't move between the measuring photos and the exposure, and its film is pressed flat on the screen.
+# Weight: flattening a 75 mm board bowed 0.1 mm takes about 4 N at its centre (simply supported 1.6 mm FR-4: F = 48 E I
+# delta / L^3, E 20 GPa), so about 0.4 kg; resin alone gives ~60 g, so steel flat-bar pieces lie in pockets, only where
+# nothing that comes down with the arm reaches (the lens is 19 mm above the screen over each measuring hole, the holders
+# at least 34.6 mm elsewhere: worked out from the models by press_plate.py's checks).
+PRESS_BOARD = (75.0, 50.0)              # CHOSEN: the standard blank, along the end face x along the side face
+BOARD_THICKNESS = 1.6                   # the blank's thickness
+MEASURING_HOLE_DIAMETER = 3.0           # the finished measuring hole (2.8 mm drill, reamed to 3 mm)
+PRESS_PLATE_THICKNESS = 6.0             # CHOSEN: stiff enough to spread the bars' load; floor under the bars below
+PRESS_EDGE_INSET = 1.0                  # CHOSEN: the plate stops this far inside the board's edges, so it never touches
+                                        # the stopper's faces (it must not push the board out of the corner)
+PRESS_WINDOW_CLEARANCE = 1.0            # CHOSEN: added to each window's radius beyond the microscope's view cone
+PRESS_ARM_CLEARANCE = 2.0               # CHOSEN: least gap between the plate or its bars and anything on the arm, arm down
+STEEL_BAR_SECTION = (25.0, 10.0)        # MEASURE: the flat bar's width and thickness (25 x 10 mm mild steel, nominal)
+STEEL_BAR_LONG = 70.0                   # CHOSEN: pieces this long, stacked flat, along the board's far edge
+STEEL_BAR_LAYERS = 2                    # long pieces stacked flat in the far pocket
+STEEL_BAR_SHORT = 30.0                  # CHOSEN: one piece this long standing on its 10 mm edge in the middle, between
+                                        # the microscopes' footprints (only 13 mm of plate is left across there)
+STEEL_DENSITY = 7.85                    # g/cm^3, mild steel
+RESIN_DENSITY = 1.15                    # g/cm^3, cured standard resin (about)
+PRESS_POCKET_FLOOR = 2.0                # CHOSEN: resin under the bars
+PRESS_POCKET_CLEARANCE = 0.5            # CHOSEN: each side: a sawn bar drops in without forcing
+PRESS_POCKET_WALL = 3.0                 # CHOSEN: least resin between a pocket and the plate's edge or a window
+PRESS_PLATE_FACE_DOWN = (0, 0, -1)      # print position: the face that lies on the board down
 
 # ---- drill template for the standard measuring holes (measuring_hole_drill_template.py) ------------------------------
 DRILL_GUIDE_DIAMETER = 2.95             # CHOSEN for the 2.8 mm drill; if your print makes the guide too tight, raise it

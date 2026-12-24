@@ -26,9 +26,10 @@ class MeasuringHoleDrillTemplate(Component):
         super().__init__(name)
         self.holes = holes
         self.length = max(x for x, _ in holes) + TEMPLATE_END_MARGIN
+        self.width = max(TEMPLATE_WIDTH, max(y for _, y in holes) + TEMPLATE_END_MARGIN)   # reaches the furthest guide
 
     def _build(self) -> cq.Workplane:
-        L, W, t = self.length, TEMPLATE_WIDTH, LIP_THICKNESS
+        L, W, t = self.length, self.width, LIP_THICKNESS
         plate = cq.Sketch().push([(L / 2, W / 2)]).rect(L, W)
         lips = (cq.Sketch().push([((L - t) / 2, -t / 2)]).rect(L + t, t)                  # along the long edge
                 .push([(-t / 2, (W - t) / 2)]).rect(t, W + t).clean())                 # along the short edge
