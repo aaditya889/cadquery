@@ -15,7 +15,10 @@ const { spawn } = require('child_process');
 const MODULES = process.env.MARKDOWN_NODE_MODULES || '/home/aaditya/.npm/_npx/cfa50097a276e20d/node_modules';
 const MarkdownIt = require(path.join(MODULES, 'markdown-it'));
 const katex = require(path.join(MODULES, '@vscode/markdown-it-katex')).default;
-const KATEX_CSS = path.join(MODULES, 'katex/dist/katex.min.css');
+// the stylesheet of the KaTeX the plugin itself typesets with (it carries its own copy; another version's stylesheet
+// places every sub- and superscript wrongly: found 23 Dec 2026, 0.16.47 typesetting with the 0.19.0 stylesheet)
+const KATEX_CSS = path.join(path.dirname(require.resolve('katex/package.json',
+  { paths: [path.join(MODULES, '@vscode/markdown-it-katex')] })), 'dist/katex.min.css');
 
 // other documents a link may point to: file name -> title of its PDF
 const TITLES = {

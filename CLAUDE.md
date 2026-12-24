@@ -35,8 +35,8 @@ plain CadQuery beside it. Read `scripts/sketch_scripts/README.md` first, and its
 
 ## adiapp
 
-Parts are rebuilt from the adiapp app: the action **Build an exposure fixture** in `~/adiapp_data/catalogue/pcb_fabrication.yaml`.
-- A new part script, a renamed part or a new option updates that catalogue in the same change.
+Parts are rebuilt from Iophyx: the action **Build an exposure fixture** in `~/atelier/init_machine/iophyx_data/registry/pcb_fabrication.yaml`.
+- A new part script, a renamed part or a new option updates that registry file in the same change.
 - Instructions for the user are written in adiapp terms (section, action, fields), with the terminal command as a note.
 
 ## The library guide is part of every library change
